@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ashish Sadhuka - Hybrid Cloud Platform Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            padding: 40px 20px;
+            color: #0f172a;
+        }
+
+        /* main card container - simulates A4 / Swiss style */
+        .cv-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* two-column layout (Swiss style) */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 32% 68%;
+        }
+
+        /* ========= LEFT COLUMN (photo + sidebar) ========= */
+        .sidebar {
+            background-color: #f8fafc;
+            border-right: 1px solid #e2e8f0;
+            padding: 1.8rem 1.5rem;
+        }
+
+        .photo-frame {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .placeholder-photo {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(145deg, #cbd5e1, #94a3b8);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 500;
+            box-shadow: 0 8px 14px rgba(0,0,0,0.1);
+            border: 3px solid white;
+        }
+
+        /* in real scenario you would replace this with actual image */
+        .actual-photo-note {
+            font-size: 0.7rem;
+            color: #475569;
+            margin-top: 8px;
+            background: #e6edf5;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+
+        .contact-info {
+            margin-top: 0.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+            color: #1e293b;
+            flex-wrap: wrap;
+            word-break: break-word;
+        }
+
+        .contact-icon {
+            font-weight: 500;
+            min-width: 28px;
+            font-size: 1.1rem;
+        }
+
+        .work-permit {
+            margin-top: 20px;
+            background: #eef2ff;
+            padding: 10px 12px;
+            border-radius: 14px;
+            font-size: 0.8rem;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .languages {
+            margin-top: 20px;
+        }
+
+        .section-title-side {
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 6px;
+            margin: 1.5rem 0 1rem 0;
+            color: #0f172a;
+        }
+        
+        .cert-list, .edu-text {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .cert-list {
+            margin-bottom: 10px;
+        }
+
+        /* ========= RIGHT COLUMN (main content) ========= */
+        .main-content {
+            padding: 1.8rem 2rem 2rem 1.8rem;
+            background: white;
+        }
+
+        .name-title {
+            margin-bottom: 1rem;
+        }
+
+        .name {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .headline {
+            font-size: 0.9rem;
+            color: #2563eb;
+            font-weight: 500;
+            background: #eff6ff;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-top: 8px;
+        }
+
+        .profile-summary {
+            background: #f1f5f9;
+            padding: 1rem 1.2rem;
+            border-radius: 20px;
+            margin: 1.2rem 0 1.5rem 0;
+            font-size: 0.9rem;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 12px 0 16px 0;
+        }
+
+        .skill-cat {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 28px;
+            padding: 6px 16px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e40af;
+            background: #fefce8;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-bottom: 3px solid #3b82f6;
+            display: inline-block;
+            padding-right: 12px;
+            margin: 1.2rem 0 0.8rem 0;
+        }
+
+        .achievements-list, .exp-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .achievements-list li, .exp-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.85rem;
+        }
+
+        .achievements-list li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .exp-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .job-header {
+            margin: 1rem 0 0.4rem 0;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0c4a6e;
+        }
+
+        .company-date {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            font-size: 0.75rem;
+            color: #334155;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .sub-section {
+            margin-left: 0.5rem;
+            margin-top: 0.3rem;
+        }
+
+        hr {
+            margin: 14px 0;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 760px) {
+            .cv-grid {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+            body {
+                padding: 20px 12px;
+            }
+        }
+
+        .badge-icon {
+            font-size: 0.9rem;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #5b6e8c;
+            margin-top: 20px;
+            padding: 12px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+<div class="cv-container">
+    <div class="cv-grid">
+        <!-- LEFT COLUMN: Swiss style with photo placeholder / contact / certs -->
+        <div class="sidebar">
+            <div class="photo-frame">
+                <!-- 
+                    In Swiss CV photo is common. For GitHub demo, we use a neutral placeholder.
+                    Replace "photo-placeholder" with actual image if needed.
+                    You can replace the div below with <img src="your-photo.jpg"> 
+                -->
+                <div class="placeholder-photo">
+                    <span>📸</span>
+                </div>
+                <div class="actual-photo-note">Passfoto (Swiss style)</div>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item"><span class="contact-icon">📍</span> Switzerland</div>
+                <div class="contact-item"><span class="contact-icon">📱</span> 079 688 54 78</div>
+                <div class="contact-item"><span class="contact-icon">📧</span> ashish852004@gmail.com</div>
+                <div class="contact-item"><span class="contact-icon">🔗</span> linkedin.com/in/ashish-sadhuka-93415a36/</div>
+            </div>
+            <div class="work-permit">
+                <strong>✅ Arbeitserlaubnis:</strong> B Ausweis<br>
+                <strong>🗣️ Sprachen:</strong> English (Native), German A2 (Conversational)
+            </div>
+
+            <div class="section-title-side">📜 ZERTIFIZIERUNGEN</div>
+            <div class="cert-list">✓ Terraform Certified Associate</div>
+            <div class="cert-list">✓ Red Hat Certified System Administrator (RHCSA)</div>
+            <div class="cert-list">✓ GitLab Certified CI/CD Associate</div>
+            <div class="cert-list">✓ Azure Databricks Platform Architect</div>
+
+            <div class="section-title-side">🎓 AUSBILDUNG</div>
+            <div class="edu-text"><strong>Bachelor of Engineering</strong><br>Elektronik & Telekommunikation<br>Mumbai University, Indien (2005-2010)</div>
+        </div>
+
+        <!-- RIGHT COLUMN: Experience, skills, achievements -->
+        <div class="main-content">
+            <div class="name-title">
+                <div class="name">Ashish Sadhuka</div>
+                <div class="headline">☁️ Hybrid Cloud Platform Engineer | DevOps | Kubernetes | GitOps</div>
+            </div>
+
+            <div class="profile-summary">
+                <strong>🔹 PROFILZUSAMMENFASSUNG</strong><br>
+                Hybrid Cloud Platform Engineer mit umfassender Erfahrung im Entwurf, der Automatisierung und dem Betrieb von Linux-basierter, Cloud-nativer und Multi-Cloud-Infrastruktur. Tiefgreifende Expertise in Kubernetes (AKS/EKS), Terraform, Ansible, Docker, GitLab CI/CD, GitHub Actions und Azure. Starker Hintergrund im Aufbau sicherer, skalierbarer und konformer Plattformen für Banken- und Unternehmensumgebungen. Kompetent in DRY-Pipelines, GitOps, SAST/DAST, IaC-Automatisierung und SRE-gesteuerter Zuverlässigkeitstechnik.
+            </div>
+
+            <div><strong class="section-title">⚙️ KERNKOMPETENZEN</strong></div>
+            <div class="skills-grid">
+                <span class="skill-cat">☁️ AWS (EKS, VPC, PrivateLink, IAM, EC2, RDS, S3, Lambda)</span>
+                <span class="skill-cat">☁️ Azure (AKS, VNet, Azure Policy, RBAC, App Gateway, Databricks)</span>
+                <span class="skill-cat">🐳 Kubernetes: Docker, Helm, ArgoCD, GitOps, RBAC, Netzwerkrichtlinien</span>
+                <span class="skill-cat">🏗️ IaC: Terraform, Terragrunt, Ansible, Bash, Python</span>
+                <span class="skill-cat">🚀 CI/CD & DevSecOps: GitLab CI (Experte), GitHub Actions, Azure DevOps, SAST/DAST</span>
+                <span class="skill-cat">🐧 Linux: RHEL, CentOS, Ubuntu, SELinux, OS-Härtung, CIS-Benchmarking</span>
+                <span class="skill-cat">📊 SRE & Monitoring: Prometheus, Grafana, CloudWatch, Alerting, Self-healing</span>
+            </div>
+
+            <!-- SELECTED ACHIEVEMENTS -->
+            <div><strong class="section-title">🏆 AUSGEWÄHLTE ERFOLGE</strong></div>
+            <ul class="achievements-list">
+                <li>Optimierung von GitLab CI-Pipelines durch intelligentes Caching, Artefaktweitergabe und branchespezifische Cache-Schlüssel, verbesserte Build-Konsistenz und reduzierte Laufzeit.</li>
+                <li>Entwurf von DRY GitLab CI-Vorlagen mit 'include' und 'extends' für standardisierte Sicherheits-/Compliance-Jobs mit minimaler YAML-Duplizierung.</li>
+                <li>Aufbau modularer CI/CD-Workflows für Leistungstests, Container-Scans ohne Änderung der Kernvorlagen.</li>
+                <li>Architektur mehrerer Cloud-Kubernetes-Infrastrukturen über EKS und AKS mit Terraform-Modulen, hybrides Failover & Arbeitslast-Portabilität.</li>
+                <li>Entwurf von AWS VPC-Netzwerken (CIDR, Subnetze, PrivateLink, SG-Governance) für sichere Kommunikation zwischen Hybrid-Clustern.</li>
+                <li>Entwicklung einer Internen Entwicklerplattform (IDP) zur Migration von Legacy-Anwendungen auf Kubernetes mit standardisierten Patterns.</li>
+                <li>Implementierung automatisierter Kubernetes- & Linux-Härtungspipelines mit Ansible nach CIS-Benchmarks.</li>
+                <li>Aufbau selbstheilender & automatisierter Remediation-Workflows (Echtzeit-Monitoring) zur Verbesserung der Plattformzuverlässigkeit.</li>
+            </ul>
+
+            <!-- PROFESSIONAL EXPERIENCE -->
+            <div><strong class="section-title">💼 BERUFLICHE ERFAHRUNG</strong></div>
+            
+            <div class="job-header">
+                <div class="job-title">DevOps / Platform Ingenieur</div>
+                <div class="company-date">Bank J. Safra Sarasin, Basel | 03/2022 – 05/2025</div>
+            </div>
+            <ul class="exp-list">
+                <li><strong>Hybrid Cloud- & Kubernetes-Architektur:</strong> Architektur und Bereitstellung einer hybriden AKS/EKS-Infrastruktur mit modularem Terraform, Multi-Region-Failover und Disaster Recovery. Entwurf von AWS VPC-Netzwerken (Subnetze, PrivateLink, SGs) für sichere, konforme Kommunikation.</li>
+                <li><strong>GitLab CI/CD & DevOps:</strong> Aufbau und Pflege von GitLab CI-Pipelines für Terraform, Ansible, Security-Scans und Compliance. Integration von SAST/DAST, Secret Detection, Dependency Scanning zur Blockade nicht konformer Builds. Pipeline-Observability mit Prometheus/Grafana (Duration, Fehlerraten, Cache-Hits). Echtzeit-Alerting via Slack/Webhooks. Entwurf von DRY-Pipeline-Vorlagen ohne YAML-Duplizierung.</li>
+                <li><strong>Plattform- & Infrastrukturautomatisierung:</strong> Mehrstufige Orchestrierung mit Ansible-Rollen für konsistente Dev/Test/Prod Deployments. Automatisierte CIS-konforme Härtung für Kubernetes-Cluster und Linux-Server. Autoscaling und Spot-Instanz-Automatisierung zur Kostenoptimierung.</li>
+                <li><strong>GitOps & SRE-Erweiterung:</strong> Implementierung von GitOps mit ArgoCD (Cluster-Zustand vollständig in Git, automatischer Sync). Definition von SLIs/SLOs für kritische Plattform-APIs, Error-Budget-Tracking & selbstheilende Remediation bei Prometheus-Alarmen (Pod-Neustart, automatische Node-Reparatur).</li>
+            </ul>
+
+            <div class="job-header">
+                <div class="job-title">Senior IT Berater</div>
+                <div class="company-date">Virtusa Consulting & Services SA, Neuchâtel | 11/2016 – 02/2022</div>
+            </div>
+            <ul class="exp-list">
+                <li>Modernisierung von CI/CD-Pipelines und Integration von Ansible für automatisierte VM-Bereitstellung.</li>
+                <li>Standardisierung von GitLab CI- und Azure DevOps-Pipelines mit integrierten Sicherheitskontrollen.</li>
+                <li>Überarbeitung von Legacy-Pipelines in DRY-, vorlagengesteuerte GitLab CI-Konfigurationen.</li>
+                <li>Entwicklung wiederverwendbarer, CIS-gehärteter Ansible-Rollen für sichere Server-Bereitstellungen.</li>
+                <li>Standardisierung von Infrastrukturbereitstellungen mit Terraform + Ansible.</li>
+                <li>Verbesserung der Plattformzuverlässigkeit durch automatisierte Überwachungs- und Remediation-Workflows.</li>
+            </ul>
+
+            <div class="job-header">
+                <div class="job-title">IT Berater</div>
+                <div class="company-date">Virtusa Consulting Services, Mumbai | 09/2014 – 10/2016</div>
+            </div>
+            <ul class="exp-list">
+                <li>Entwicklung und Betrieb gehärteter Linux-Plattformen (RHEL/CentOS/Ubuntu).</li>
+                <li>Aufbau von Automatisierungsframeworks mit Ansible (Rollen, Playbooks, Inventory).</li>
+                <li>Betriebssystem-Fehlersuche, SELinux, systemd, Netzwerk- und Kernel-Diagnostik.</li>
+                <li>Automatisierung des VM-Lebenszyklusmanagements und Integration in CI/CD-Workflows.</li>
+            </ul>
+
+            <div class="job-header">
+                <div class="job-title">Technischer Mitarbeiter</div>
+                <div class="company-date">Clover Infotech, Mumbai | 09/2011 – 09/2014</div>
+            </div>
+            <ul class="exp-list">
+                <li>Verwaltung geschäftskritischer Linux-Systeme mit Härtung und hoher Verfügbarkeit.</li>
+                <li>Automatisierung von Deployments & Patching mit Ansible.</li>
+                <li>Monitoring-Lösungen mit Prometheus, Grafana, journal, syslog.</li>
+                <li>Root-Cause-Analyse und Leistungsoptimierung.</li>
+            </ul>
+
+            <!-- Additional note: inline addition of GitOps and SLO content is now integrated -->
+            <hr>
+            <div style="font-size: 0.75rem; color: #475569; background: #f1f5f9; padding: 6px 12px; border-radius: 20px; margin-top: 10px;">
+                ✨ <strong>Hybrid Cloud · GitOps · CI/CD Observability · Kubernetes · Enterprise Ready</strong>
+            </div>
+        </div>
+    </div>
+    <div class="footer-note">
+        📄 Ashish Sadhuka – Hybrid Cloud DevOps Engineer | B Ausweis | Swiss based
+    </div>
+</div>
+</body>
+</html>
